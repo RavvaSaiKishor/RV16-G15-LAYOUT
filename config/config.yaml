@@ -1,0 +1,29 @@
+DESIGN_NAME: g15_asic_top
+
+VERILOG_FILES:
+  - dir::../rtl/bus.v
+  - dir::../rtl/dmem_ctrl.v
+  - dir::../rtl/g15_asic_top.v
+
+VERILOG_INCLUDE_DIRS:
+  - dir::../include
+
+CLOCK_PORT: clk
+CLOCK_PERIOD: 20.0
+
+PDK: sky130A
+STD_CELL_LIBRARY: sky130_fd_sc_hd
+
+FP_SIZING: absolute
+DIE_AREA: [0, 0, 850, 850]
+FP_CORE_UTIL: 40
+PL_TARGET_DENSITY_PCT: 45
+
+PNR_SDC_FILE: dir::constraint.sdc
+SIGNOFF_SDC_FILE: dir::constraint.sdc
+GRT_ANTENNA_ITERS: 10
+GRT_ANTENNA_MARGIN: 15
+RUN_HEURISTIC_DIODE_INSERTION: true
+GPL_CELL_PADDING: 2
+DPL_CELL_PADDING: 2
+DIODE_ON_PORTS: in
